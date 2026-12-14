@@ -1,6 +1,6 @@
-# Le 7e Indice
+# Le Jeu de la Dinde
 
-Le jeu cinéma du Septième Stream : quatre indices, un film et une seule proposition par joueur à chaque indice.
+Le jeu cinéma de Noël du Septième Stream : quatre indices, un film et une seule proposition par joueur à chaque indice. Une ambiance de réveillon, des couleurs sapin, rouge et or, et une dinde en bonnet de Noël.
 
 ## Fonctionnement
 
