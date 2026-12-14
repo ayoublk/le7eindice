@@ -1,6 +1,6 @@
 // Configuration publique du projet existant. Les autorisations sont dans firestore.rules.
 export const firebaseConfig = {
-  apiKey: 'AIzaSyCYlCmf4VDSd1Iuxs1JeLqakkBODFsVu5w',
+  apiKey: '__FIREBASE_WEB_API_KEY__',
   authDomain: 'emestreamhalloween.firebaseapp.com',
   projectId: 'emestreamhalloween',
   storageBucket: 'emestreamhalloween.firebasestorage.app',

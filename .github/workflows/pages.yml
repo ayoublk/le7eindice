@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run build
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
