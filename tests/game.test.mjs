@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {pointsFor,reviewChange,escapeHTML} from '../public/game.js';
+test('barème des quatre étapes',()=>{assert.deepEqual([1,2,3,4].map(pointsFor),[4,3,2,1]);for(const n of [0,5,1.5,'1',NaN])assert.throws(()=>pointsFor(n));});
+test('validation tardive utilise l’indice enregistré',()=>{const r=reviewChange({round:1,stage:1,status:'pending'},{score:7,wins:{}},'accept','answer');assert.equal(r.score,11);assert.deepEqual(r.wins,{'1':'answer'});});
+test('plusieurs joueurs gagnent les mêmes points',()=>{const a={round:1,stage:2,status:'pending'};for(const name of ['alice','bob'])assert.equal(reviewChange(a,{score:0,wins:{}},'accept',name).score,3);});
+test('pas de double récompense sur un film',()=>{assert.throws(()=>reviewChange({round:1,stage:2,status:'pending'},{score:4,wins:{'1':'first'}},'accept','second'));assert.throws(()=>reviewChange({round:1,stage:1,status:'accepted'},{score:4,wins:{}},'accept','first'));});
+test('annulation conserve les ajustements manuels et les autres manches',()=>{const r=reviewChange({round:1,stage:2,status:'accepted'},{score:12,wins:{'1':'a','2':'b'}},'undo','a');assert.equal(r.score,9);assert.deepEqual(r.wins,{'2':'b'});assert.equal(r.status,'pending');});
+test('annulation ne peut être répétée ni toucher une autre récompense',()=>{assert.throws(()=>reviewChange({round:1,stage:1,status:'pending'},{score:0,wins:{}},'undo','a'));assert.throws(()=>reviewChange({round:1,stage:1,status:'accepted'},{score:4,wins:{'1':'b'}},'undo','a'));});
+test('un refus ne modifie pas les scores',()=>{assert.deepEqual(reviewChange({round:1,stage:1,status:'pending'},{score:9,wins:{}},'reject','a'),{status:'rejected',score:9,wins:{}});});
+test('les pseudos et réponses sont échappés',()=>{assert.equal(escapeHTML('<img onerror="x">'), '&lt;img onerror=&quot;x&quot;&gt;');});

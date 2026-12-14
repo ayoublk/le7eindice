@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*-debug.log
+.firebase/
+.env*
+test-results/
+# Administration du Firebase partagé : fichiers locaux uniquement.
+/backups/
+/firestore.rules
+/firebase.json
+/.firebaserc
+/OPERATIONS.md
+/scripts/authorize-domain.mjs
+/scripts/check-firebase.mjs
+/scripts/test-browser.mjs
+/tests/rules.test.mjs
